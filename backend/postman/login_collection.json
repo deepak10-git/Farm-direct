@@ -1,0 +1,290 @@
+{
+  "info": {
+    "name": "Farm Direct – Login API",
+    "_postman_id": "farm-direct-login-v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "exec": [
+          "// Give the server 1 s to settle on the very first request",
+          "if (pm.info.iteration === 0 && pm.info.requestName === 'TC-L01 Valid credentials – farmer login') {",
+          "  const start = Date.now();",
+          "  while (Date.now() - start < 1000) {}",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "WARM-UP Health check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "health"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('WARM-UP | Server is healthy', function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-L01 Valid credentials – farmer login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "http://localhost:5000/api/auth/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "auth", "login"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"ravi.kumar.farmer@example.com\",\"password\":\"Secure@123\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('TC-L01 | Status is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('TC-L01 | success is true', function () {",
+              "  pm.expect(pm.response.json().success).to.be.true;",
+              "});",
+              "pm.test('TC-L01 | token is present and non-empty', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.token).to.be.a('string').and.to.have.length.above(10);",
+              "});",
+              "pm.test('TC-L01 | token has 3 JWT parts', function () {",
+              "  var parts = pm.response.json().token.split('.');",
+              "  pm.expect(parts.length).to.eql(3);",
+              "});",
+              "pm.test('TC-L01 | user data returned', function () {",
+              "  var data = pm.response.json().data;",
+              "  pm.expect(data).to.have.property('id');",
+              "  pm.expect(data).to.have.property('email');",
+              "  pm.expect(data).to.have.property('role');",
+              "});",
+              "pm.test('TC-L01 | password NOT in response', function () {",
+              "  var body = pm.response.text();",
+              "  pm.expect(body).to.not.include('\"password\"');",
+              "  pm.expect(body).to.not.include('hash');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-L02 Wrong password",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "http://localhost:5000/api/auth/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "auth", "login"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"ravi.kumar.farmer@example.com\",\"password\":\"WrongPass!\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('TC-L02 | Status is 401', function () {",
+              "  pm.response.to.have.status(401);",
+              "});",
+              "pm.test('TC-L02 | success is false', function () {",
+              "  pm.expect(pm.response.json().success).to.be.false;",
+              "});",
+              "pm.test('TC-L02 | generic invalid credentials message', function () {",
+              "  var msg = pm.response.json().message.toLowerCase();",
+              "  pm.expect(msg).to.include('invalid email or password');",
+              "});",
+              "pm.test('TC-L02 | no token in response', function () {",
+              "  pm.expect(pm.response.json().token).to.be.undefined;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-L03 Non-existent email",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "http://localhost:5000/api/auth/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "auth", "login"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"ghost@example.com\",\"password\":\"AnyPassword1\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('TC-L03 | Status is 401', function () {",
+              "  pm.response.to.have.status(401);",
+              "});",
+              "pm.test('TC-L03 | success is false', function () {",
+              "  pm.expect(pm.response.json().success).to.be.false;",
+              "});",
+              "pm.test('TC-L03 | same generic message – no user enumeration', function () {",
+              "  var msg = pm.response.json().message.toLowerCase();",
+              "  pm.expect(msg).to.include('invalid email or password');",
+              "});",
+              "pm.test('TC-L03 | no token in response', function () {",
+              "  pm.expect(pm.response.json().token).to.be.undefined;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-L04 Missing email field",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "http://localhost:5000/api/auth/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "auth", "login"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"password\":\"Secure@123\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('TC-L04 | Status is 400', function () {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "pm.test('TC-L04 | success is false', function () {",
+              "  pm.expect(pm.response.json().success).to.be.false;",
+              "});",
+              "pm.test('TC-L04 | mentions missing email', function () {",
+              "  pm.expect(pm.response.json().message.toLowerCase()).to.include('email');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-L05 Missing password field",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "http://localhost:5000/api/auth/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "auth", "login"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"ravi.kumar.farmer@example.com\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('TC-L05 | Status is 400', function () {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "pm.test('TC-L05 | success is false', function () {",
+              "  pm.expect(pm.response.json().success).to.be.false;",
+              "});",
+              "pm.test('TC-L05 | mentions missing password', function () {",
+              "  pm.expect(pm.response.json().message.toLowerCase()).to.include('password');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-L06 Empty body",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "http://localhost:5000/api/auth/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "auth", "login"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('TC-L06 | Status is 400', function () {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "pm.test('TC-L06 | success is false', function () {",
+              "  pm.expect(pm.response.json().success).to.be.false;",
+              "});",
+              "pm.test('TC-L06 | missing fields message', function () {",
+              "  var msg = pm.response.json().message.toLowerCase();",
+              "  pm.expect(msg).to.include('missing');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

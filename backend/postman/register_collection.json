@@ -1,0 +1,243 @@
+{
+  "info": {
+    "name": "Farm Direct – Registration API",
+    "_postman_id": "farm-direct-register-v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "TC-01 Valid farmer registration",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "http://localhost:5000/api/auth/register",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "auth", "register"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Ravi Kumar\",\"email\":\"ravi.kumar.farmer@example.com\",\"password\":\"Secure@123\",\"phone\":\"9876543210\",\"role\":\"farmer\",\"address\":\"Village Road, Pune\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('TC-01 | Status is 201', function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "pm.test('TC-01 | success is true', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.success).to.be.true;",
+              "});",
+              "pm.test('TC-01 | role is farmer', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.data.role).to.eql('farmer');",
+              "});",
+              "pm.test('TC-01 | password NOT in response', function () {",
+              "  var body = pm.response.text();",
+              "  pm.expect(body).to.not.include('\"password\"');",
+              "  pm.expect(body).to.not.include('hash');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-02 Duplicate email registration",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "http://localhost:5000/api/auth/register",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "auth", "register"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Ravi Kumar\",\"email\":\"ravi.kumar.farmer@example.com\",\"password\":\"Secure@123\",\"phone\":\"9876543210\",\"role\":\"farmer\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('TC-02 | Status is 409', function () {",
+              "  pm.response.to.have.status(409);",
+              "});",
+              "pm.test('TC-02 | success is false', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.success).to.be.false;",
+              "});",
+              "pm.test('TC-02 | duplicate email message', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.message.toLowerCase()).to.include('already exists');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-03 Missing required field (phone omitted)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "http://localhost:5000/api/auth/register",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "auth", "register"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Priya Sharma\",\"email\":\"priya@example.com\",\"password\":\"Pass1234\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('TC-03 | Status is 400', function () {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "pm.test('TC-03 | success is false', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.success).to.be.false;",
+              "});",
+              "pm.test('TC-03 | mentions missing phone field', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.message.toLowerCase()).to.include('phone');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-04 Invalid email format",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "http://localhost:5000/api/auth/register",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "auth", "register"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Test User\",\"email\":\"not-an-email\",\"password\":\"Pass1234\",\"phone\":\"9000000001\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('TC-04 | Status is 400', function () {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "pm.test('TC-04 | success is false', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.success).to.be.false;",
+              "});",
+              "pm.test('TC-04 | email validation message', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.message.toLowerCase()).to.include('email');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-05 Password shorter than 8 characters",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "http://localhost:5000/api/auth/register",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "auth", "register"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Test User\",\"email\":\"shortpass@example.com\",\"password\":\"abc\",\"phone\":\"9000000002\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('TC-05 | Status is 400', function () {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "pm.test('TC-05 | success is false', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.success).to.be.false;",
+              "});",
+              "pm.test('TC-05 | password length message', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.message.toLowerCase()).to.include('password');",
+              "  pm.expect(json.message.toLowerCase()).to.include('8');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-06 Admin self-registration rejection",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "http://localhost:5000/api/auth/register",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "auth", "register"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Sneaky Admin\",\"email\":\"sneaky.admin@example.com\",\"password\":\"Admin@1234\",\"phone\":\"9000000003\",\"role\":\"admin\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('TC-06 | Status is 400', function () {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "pm.test('TC-06 | success is false', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.success).to.be.false;",
+              "});",
+              "pm.test('TC-06 | role rejection message', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.message.toLowerCase()).to.include('role');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
