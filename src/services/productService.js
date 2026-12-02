@@ -7,7 +7,7 @@ export const productService = {
       return demoRepository.getCrops(filters);
     }
     const response = await apiClient.get('/products', { params: filters });
-    return response.data;
+    return Array.isArray(response.data) ? response.data : (response.data?.data || []);
   },
 
   async getProductById(id) {
@@ -15,7 +15,7 @@ export const productService = {
       return demoRepository.getCropById(id);
     }
     const response = await apiClient.get(`/products/${id}`);
-    return response.data;
+    return response.data?.data || response.data;
   },
 
   async createProduct(productData) {

@@ -148,5 +148,14 @@
     "action": "Action",
     "demoTag": "Demo Simulated Environment",
     "offlineNotice": "You are currently offline. Showing cached demo marketplace produce."
+  },
+  "search": {
+    "placeholder": "Search crops, varieties, or farmers...",
+    "heroPlaceholder": "Search tomatoes, onions, rice, wheat, or farmer name...",
+    "button": "Search",
+    "noResults": "No matching produce found",
+    "viewAll": "View all results in Marketplace",
+    "searching": "Searching produce...",
+    "quickTags": "Popular:"
   }
 }

@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import MandiTicker from '../../components/mandi/MandiTicker';
 import CropCard from '../../components/marketplace/CropCard';
+import SearchBar from '../../components/common/SearchBar';
 import { productService } from '../../services/productService';
 import { useAuth } from '../../contexts/AuthContext';
 
@@ -97,12 +98,12 @@ export default function HomePage() {
       <MandiTicker />
 
       {/* HERO SECTION */}
-      <section className="relative overflow-hidden pt-4 pb-8 sm:py-12">
+      <section className="relative overflow-visible pt-4 pb-8 sm:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* Left Hero Content */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 space-y-6 relative z-20">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-100/80 border border-primary-200 text-primary-900 text-xs sm:text-sm font-bold">
                 <Sprout className="w-4 h-4 text-primary-700" />
                 <span>{t('hero.badge', "🌱 India's Transparent Agri-Marketplace")}</span>
@@ -121,6 +122,9 @@ export default function HomePage() {
                   'Connect directly with farmers, discover fresh produce, and compare listing prices with local mandi market references.'
                 )}
               </p>
+
+              {/* Hero Search Icon Bar */}
+              <SearchBar variant="hero" showQuickTags className="max-w-2xl pt-1" />
 
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">

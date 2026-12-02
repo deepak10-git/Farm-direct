@@ -22,6 +22,8 @@ export default function MarketplacePage() {
 
   const [crops, setCrops] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [retryTick, setRetryTick] = useState(0);
   const [viewMode, setViewMode] = useState('grid');
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
@@ -39,18 +41,22 @@ export default function MarketplacePage() {
   // Pagination / Load more
   const [visibleCount, setVisibleCount] = useState(9);
 
-  // Sync category from URL param if user clicked category from homepage
+  // Sync category and search query from URL params (e.g., Navbar/Hero search or category card)
   useEffect(() => {
     const urlCat = searchParams.get('category');
-    if (urlCat) {
-      setCategory(urlCat);
-    }
+    const urlSearch = searchParams.get('search');
+    setCategory(urlCat || 'all');
+    setSearch(urlSearch || '');
+    setVisibleCount(9);
   }, [searchParams]);
 
   // Load products based on filter changes
   useEffect(() => {
+    let isCancelled = false;
+
     async function fetchProducts() {
       setLoading(true);
+      setError(null);
       try {
         const data = await productService.getProducts({
           search,
@@ -63,11 +69,22 @@ export default function MarketplacePage() {
           qualityGrade,
           sortBy
         });
-        setCrops(data);
+        if (!isCancelled) {
+          setCrops(Array.isArray(data) ? data : []);
+        }
       } catch (err) {
         console.error('Error fetching marketplace crops:', err);
+        if (!isCancelled) {
+          setCrops([]);
+          setError(
+            err?.response?.data?.message ||
+              'Unable to load crops from the server. Please make sure the backend API is running and try again.'
+          );
+        }
       } finally {
-        setLoading(false);
+        if (!isCancelled) {
+          setLoading(false);
+        }
       }
     }
 
@@ -75,8 +92,11 @@ export default function MarketplacePage() {
       fetchProducts();
     }, 150);
 
-    return () => clearTimeout(timer);
-  }, [search, category, state, district, minPrice, maxPrice, minQuantity, qualityGrade, sortBy]);
+    return () => {
+      isCancelled = true;
+      clearTimeout(timer);
+    };
+  }, [search, category, state, district, minPrice, maxPrice, minQuantity, qualityGrade, sortBy, retryTick]);
 
   const clearAllFilters = () => {
     setSearch('');
@@ -218,6 +238,7 @@ export default function MarketplacePage() {
               className="w-full px-3 py-2 bg-farm-bg border border-farm-border rounded-xl text-xs font-medium text-farm-dark focus:outline-none focus:ring-2 focus:ring-primary-700"
             >
               <option value="all">All Categories</option>
+              <option value="crops">Field Crops & Grains</option>
               <option value="vegetables">Vegetables</option>
               <option value="fruits">Fruits</option>
               <option value="grains">Grains & Cereals</option>
@@ -358,6 +379,7 @@ export default function MarketplacePage() {
                     className="w-full p-2 border border-farm-border rounded-lg bg-farm-bg"
                   >
                     <option value="all">All Categories</option>
+                    <option value="crops">Field Crops & Grains</option>
                     <option value="vegetables">Vegetables</option>
                     <option value="fruits">Fruits</option>
                     <option value="grains">Grains</option>
@@ -441,6 +463,8 @@ export default function MarketplacePage() {
             <div className="text-xs text-farm-muted font-medium">
               {loading ? (
                 <span>Loading crops...</span>
+              ) : error ? (
+                <span className="text-red-600 font-semibold">Failed to load crops</span>
               ) : (
                 <span>
                   Showing <strong className="text-farm-dark">{crops.length}</strong> crop{crops.length !== 1 ? 's' : ''} available for trading
@@ -472,6 +496,25 @@ export default function MarketplacePage() {
               {[1, 2, 3, 4, 5, 6].map((i) => (
                 <div key={i} className="h-80 bg-white rounded-2xl border border-farm-border animate-pulse" />
               ))}
+            </div>
+          ) : error ? (
+            /* Error State */
+            <div className="bg-white rounded-3xl border border-red-200 p-12 text-center shadow-farm-sm space-y-4">
+              <div className="w-16 h-16 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto">
+                <X className="w-8 h-8" />
+              </div>
+              <h3 className="text-lg font-bold text-farm-dark">
+                Could not load marketplace crops
+              </h3>
+              <p className="text-xs sm:text-sm text-farm-muted max-w-md mx-auto">
+                {error}
+              </p>
+              <button
+                onClick={() => setRetryTick((prev) => prev + 1)}
+                className="px-4 py-2 bg-primary-800 text-white text-xs font-bold rounded-xl hover:bg-primary-900 shadow-sm transition-colors"
+              >
+                Retry
+              </button>
             </div>
           ) : crops.length === 0 ? (
             /* Empty State */

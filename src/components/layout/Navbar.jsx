@@ -18,6 +18,7 @@ import {
   PackageCheck,
   ShoppingBag
 } from 'lucide-react';
+import SearchBar from '../common/SearchBar';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -54,7 +55,7 @@ export default function Navbar() {
   };
 
   const navLinkClasses = ({ isActive }) =>
-    `px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors ${
+    `px-2.5 xl:px-3.5 py-2 text-xs xl:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${
       isActive
         ? 'text-primary-800 bg-primary-50 font-bold'
         : 'text-farm-muted hover:text-primary-800 hover:bg-gray-100/60'
@@ -63,10 +64,10 @@ export default function Navbar() {
   return (
     <nav className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-farm-border shadow-farm-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20">
+        <div className="flex items-center justify-between h-16 sm:h-20 gap-3">
           
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5 group">
+          <Link to="/" className="flex items-center gap-2.5 group shrink-0">
             <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-primary-800 flex items-center justify-center text-white shadow-sm group-hover:bg-primary-900 transition-colors">
               <Sprout className="w-6 h-6 text-secondary" />
             </div>
@@ -81,7 +82,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-0.5 xl:gap-1 shrink-0">
             <NavLink to="/" className={navLinkClasses}>
               {t('nav.home', 'Home')}
             </NavLink>
@@ -96,8 +97,13 @@ export default function Navbar() {
             </NavLink>
           </div>
 
+          {/* Desktop Inline Search Bar */}
+          <div className="hidden lg:block flex-1 max-w-xs xl:max-w-sm min-w-[180px]">
+            <SearchBar variant="navbar" />
+          </div>
+
           {/* Right Action Icons & Auth */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             
             {/* Language Selector */}
             <div className="relative" ref={langRef}>
@@ -179,7 +185,7 @@ export default function Navbar() {
                     alt={user.name}
                     className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border border-primary-200"
                   />
-                  <div className="hidden lg:flex flex-col text-left">
+                  <div className="hidden xl:flex flex-col text-left">
                     <span className="text-xs font-bold text-farm-dark truncate max-w-[120px]">
                       {user.name}
                     </span>
@@ -282,6 +288,11 @@ export default function Navbar() {
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
+        </div>
+
+        {/* Mobile & Tablet Always-Visible Search Bar */}
+        <div className="lg:hidden pb-3 pt-0.5">
+          <SearchBar variant="navbar" onNavigate={() => setMobileMenuOpen(false)} />
         </div>
       </div>
 

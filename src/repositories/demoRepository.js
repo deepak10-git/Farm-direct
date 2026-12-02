@@ -43,9 +43,10 @@ function setStored(key, value) {
   }
 }
 
-// Initialize seed data if not present
+// Initialize seed data if not present or empty
 export function initDemoStorage() {
-  if (!localStorage.getItem(STORAGE_KEYS.CROPS)) {
+  const existingCrops = getStored(STORAGE_KEYS.CROPS, null);
+  if (!existingCrops || !Array.isArray(existingCrops) || existingCrops.length === 0) {
     setStored(STORAGE_KEYS.CROPS, initialCrops);
   }
   if (!localStorage.getItem(STORAGE_KEYS.FARMERS)) {
@@ -88,15 +89,25 @@ export const demoRepository = {
       const q = filters.search.toLowerCase().trim();
       crops = crops.filter(
         c =>
-          c.title.toLowerCase().includes(q) ||
-          c.cropName.toLowerCase().includes(q) ||
-          c.variety.toLowerCase().includes(q) ||
-          c.farmerName.toLowerCase().includes(q) ||
-          c.location.toLowerCase().includes(q)
+          (c.title || '').toLowerCase().includes(q) ||
+          (c.cropName || '').toLowerCase().includes(q) ||
+          (c.variety || '').toLowerCase().includes(q) ||
+          (c.farmerName || '').toLowerCase().includes(q) ||
+          (c.location || '').toLowerCase().includes(q)
       );
     }
     if (filters.category && filters.category !== 'all') {
-      crops = crops.filter(c => c.category.toLowerCase() === filters.category.toLowerCase());
+      const cat = filters.category.toLowerCase().trim();
+      crops = crops.filter(c => {
+        const cCat = (c.category || '').toLowerCase();
+        if (cat === 'crops') {
+          return cCat === 'crops' || cCat === 'grains' || cCat === 'pulses';
+        }
+        if (cat === 'grains') {
+          return cCat === 'grains' || cCat === 'crops';
+        }
+        return cCat === cat;
+      });
     }
     if (filters.state) {
       crops = crops.filter(c => c.state.toLowerCase() === filters.state.toLowerCase());
@@ -217,26 +228,36 @@ export const demoRepository = {
   async createOrder(orderData) {
     await delay();
     const orders = getStored(STORAGE_KEYS.ORDERS, initialOrders);
-    const newOrder = {
-      ...orderData,
-      id: `ORD-${Math.floor(1000 + Math.random() * 9000)}`,
-      orderStatus: 'Placed',
-      paymentStatus: orderData.paymentMethod.includes('Escrow') ? 'paid_in_escrow' : 'pending',
-      trackingId: `FD-TRK-${Math.floor(10000 + Math.random() * 90000)}`,
-      createdAt: new Date().toISOString()
-    };
-    orders.unshift(newOrder);
-    setStored(STORAGE_KEYS.ORDERS, orders);
+    let orderId = `ORD-${Math.floor(1000 + Math.random() * 9000)}`;
+    while (orders.some(o => o.id === orderId)) {
+      orderId = `ORD-${Math.floor(1000 + Math.random() * 9000)}`;
+    }
 
-    // Reduce available crop quantity
+    let stockReservedLocally = false;
+    // Reduce available crop quantity when the listing exists in local demo storage
     if (orderData.cropId && orderData.quantity) {
       const crops = getStored(STORAGE_KEYS.CROPS, initialCrops);
       const cropIdx = crops.findIndex(c => String(c.id) === String(orderData.cropId));
       if (cropIdx !== -1) {
         crops[cropIdx].availableQuantity = Math.max(0, crops[cropIdx].availableQuantity - Number(orderData.quantity));
         setStored(STORAGE_KEYS.CROPS, crops);
+        stockReservedLocally = true;
       }
     }
+
+    const newOrder = {
+      ...orderData,
+      id: orderId,
+      orderStatus: 'Placed',
+      paymentStatus:
+        orderData.paymentStatus ||
+        (orderData.paymentMethod.includes('Escrow') ? 'paid_in_escrow' : 'pending'),
+      trackingId: `FD-TRK-${Math.floor(10000 + Math.random() * 90000)}`,
+      stockReservedLocally,
+      createdAt: new Date().toISOString()
+    };
+    orders.unshift(newOrder);
+    setStored(STORAGE_KEYS.ORDERS, orders);
 
     // Generate simulated notification for farmer
     const notifs = getStored(STORAGE_KEYS.NOTIFICATIONS, initialNotifications);
@@ -254,6 +275,33 @@ export const demoRepository = {
     setStored(STORAGE_KEYS.NOTIFICATIONS, notifs);
 
     return newOrder;
+  },
+
+  async discardPendingOrder(orderId) {
+    await delay(20);
+    if (!orderId) return false;
+
+    const orders = getStored(STORAGE_KEYS.ORDERS, initialOrders);
+    const idx = orders.findIndex(o => o.id === orderId);
+    if (idx === -1) return false;
+
+    const target = orders[idx];
+    if (target.paymentStatus !== 'pending' || target.paymentMethod !== 'UPI Direct (Simulated)') {
+      return false;
+    }
+
+    if (target.stockReservedLocally && target.cropId && target.quantity) {
+      const crops = getStored(STORAGE_KEYS.CROPS, initialCrops);
+      const cropIdx = crops.findIndex(c => String(c.id) === String(target.cropId));
+      if (cropIdx !== -1) {
+        crops[cropIdx].availableQuantity += Number(target.quantity);
+        setStored(STORAGE_KEYS.CROPS, crops);
+      }
+    }
+
+    orders.splice(idx, 1);
+    setStored(STORAGE_KEYS.ORDERS, orders);
+    return true;
   },
 
   async updateOrderStatus(orderId, newStatus) {

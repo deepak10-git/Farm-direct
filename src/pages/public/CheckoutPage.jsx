@@ -5,6 +5,15 @@ import { orderService } from '../../services/orderService';
 import { paymentService } from '../../services/paymentService';
 import { useAuth } from '../../contexts/AuthContext';
 import {
+  UPI_PAYMENT_METHOD_ID,
+  UPI_PAYMENT_METHOD_TITLE,
+  clearCheckoutDraft,
+  getCheckoutDraft,
+  removeStoredUpiOrder,
+  saveCheckoutDraft,
+  savePendingUpiOrder
+} from '../../utils/upiPayment';
+import {
   CreditCard,
   ShieldCheck,
   Truck,
@@ -23,30 +32,55 @@ export default function CheckoutPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
 
+  const initialDraft = getCheckoutDraft(id);
+
   const [crop, setCrop] = useState(null);
   const [loading, setLoading] = useState(true);
   const [processing, setProcessing] = useState(false);
 
-  // Form states
-  const [quantity, setQuantity] = useState(100);
-  const [recipientName, setRecipientName] = useState(user?.name || 'Priya Sharma');
-  const [recipientPhone, setRecipientPhone] = useState(user?.phone || '9123456780');
-  const [deliveryAddress, setDeliveryAddress] = useState(
-    user?.deliveryAddress || 'Warehouse 4B, APMC Yard Road, Yeshwanthpur, Bengaluru 560022'
+  // Form states (restored from session draft on Back navigation / refresh)
+  const [quantity, setQuantity] = useState(initialDraft?.quantity ?? 100);
+  const [recipientName, setRecipientName] = useState(
+    initialDraft?.recipientName ?? (user?.name || 'Priya Sharma')
   );
-  const [deliveryNotes, setDeliveryNotes] = useState('Standard morning delivery preferred.');
-  const [paymentMethod, setPaymentMethod] = useState('Escrow Direct Pay (Simulated)');
+  const [recipientPhone, setRecipientPhone] = useState(
+    initialDraft?.recipientPhone ?? (user?.phone || '9123456780')
+  );
+  const [deliveryAddress, setDeliveryAddress] = useState(
+    initialDraft?.deliveryAddress ??
+      (user?.deliveryAddress || 'Warehouse 4B, APMC Yard Road, Yeshwanthpur, Bengaluru 560022')
+  );
+  const [deliveryNotes, setDeliveryNotes] = useState(
+    initialDraft?.deliveryNotes ?? 'Standard morning delivery preferred.'
+  );
+  const [paymentMethod, setPaymentMethod] = useState(
+    initialDraft?.paymentMethod ?? 'Escrow Direct Pay (Simulated)'
+  );
+  const [pendingDraftOrder, setPendingDraftOrder] = useState(
+    initialDraft?.pendingDraftOrder ?? null
+  );
 
   // Success state
   const [completedOrder, setCompletedOrder] = useState(null);
 
   useEffect(() => {
+    const savedDraft = getCheckoutDraft(id);
+    if (savedDraft) {
+      if (savedDraft.quantity !== undefined) setQuantity(savedDraft.quantity);
+      if (savedDraft.recipientName !== undefined) setRecipientName(savedDraft.recipientName);
+      if (savedDraft.recipientPhone !== undefined) setRecipientPhone(savedDraft.recipientPhone);
+      if (savedDraft.deliveryAddress !== undefined) setDeliveryAddress(savedDraft.deliveryAddress);
+      if (savedDraft.deliveryNotes !== undefined) setDeliveryNotes(savedDraft.deliveryNotes);
+      if (savedDraft.paymentMethod !== undefined) setPaymentMethod(savedDraft.paymentMethod);
+      setPendingDraftOrder(savedDraft.pendingDraftOrder ?? null);
+    }
+
     async function loadCrop() {
       setLoading(true);
       try {
         const item = await productService.getProductById(id);
         setCrop(item);
-        if (item) {
+        if (item && !savedDraft?.quantity) {
           setQuantity(item.minOrderQuantity || 100);
         }
       } catch (err) {
@@ -57,6 +91,37 @@ export default function CheckoutPage() {
     }
     loadCrop();
   }, [id]);
+
+  useEffect(() => {
+    if (!user || getCheckoutDraft(id)) return;
+    if (user.name) setRecipientName(user.name);
+    if (user.phone) setRecipientPhone(user.phone);
+    if (user.deliveryAddress) setDeliveryAddress(user.deliveryAddress);
+  }, [id, user]);
+
+  useEffect(() => {
+    if (!id || !crop || completedOrder) return;
+    saveCheckoutDraft(id, {
+      quantity,
+      recipientName,
+      recipientPhone,
+      deliveryAddress,
+      deliveryNotes,
+      paymentMethod,
+      pendingDraftOrder
+    });
+  }, [
+    id,
+    crop,
+    quantity,
+    recipientName,
+    recipientPhone,
+    deliveryAddress,
+    deliveryNotes,
+    paymentMethod,
+    pendingDraftOrder,
+    completedOrder
+  ]);
 
   if (loading) {
     return (
@@ -78,6 +143,15 @@ export default function CheckoutPage() {
     );
   }
 
+  const resolvedCropId = crop.id || crop._id;
+  const pendingReservedQty =
+    pendingDraftOrder &&
+    pendingDraftOrder.stockReservedLocally &&
+    String(pendingDraftOrder.cropId) === String(resolvedCropId)
+      ? Number(pendingDraftOrder.quantity || 0)
+      : 0;
+  const effectiveAvailableQuantity = crop.availableQuantity + pendingReservedQty;
+
   // Calculations
   const subtotal = (Number(quantity) || 0) * crop.price;
   const deliveryFee = subtotal > 20000 ? 800 : 450;
@@ -90,12 +164,16 @@ export default function CheckoutPage() {
       toast.error('Please specify order quantity.');
       return;
     }
-    if (Number(quantity) > crop.availableQuantity) {
-      toast.error(`Only ${crop.availableQuantity} ${crop.unit} available from this harvest.`);
+    if (Number(quantity) > effectiveAvailableQuantity) {
+      toast.error(`Only ${effectiveAvailableQuantity} ${crop.unit} available from this harvest.`);
       return;
     }
     if (Number(quantity) < (crop.minOrderQuantity || 1)) {
       toast.error(`Minimum order quantity is ${crop.minOrderQuantity} ${crop.unit}.`);
+      return;
+    }
+    if (!recipientName.trim() || !recipientPhone.trim()) {
+      toast.error('Please provide recipient name and contact mobile number.');
       return;
     }
     if (!deliveryAddress.trim()) {
@@ -105,15 +183,15 @@ export default function CheckoutPage() {
 
     setProcessing(true);
     try {
-      // 1. Process simulated payment
-      const paymentRes = await paymentService.processSimulatedPayment({
-        method: paymentMethod,
-        amount: totalAmount
-      });
+      // Replace any previous unconfirmed UPI draft created in this checkout session
+      if (pendingDraftOrder?.orderId) {
+        await orderService.discardPendingOrder(pendingDraftOrder.orderId);
+        removeStoredUpiOrder(pendingDraftOrder.orderId);
+        setPendingDraftOrder(null);
+      }
 
-      // 2. Create order in repository (reduces crop available quantity!)
-      const newOrder = await orderService.createOrder({
-        cropId: crop.id,
+      const orderPayload = {
+        cropId: resolvedCropId,
         cropTitle: crop.title,
         cropImage: crop.images?.[0],
         farmerId: crop.farmerId,
@@ -135,8 +213,53 @@ export default function CheckoutPage() {
         paymentMethod,
         notes: deliveryNotes,
         transportVehicle: 'Mahindra Bolero Maxi (Pending Dispatch)'
+      };
+
+      if (paymentMethod === UPI_PAYMENT_METHOD_ID) {
+        // Keep UPI order strictly in pending status (no fake payment verification)
+        const newOrder = await orderService.createOrder({
+          ...orderPayload,
+          paymentStatus: 'pending'
+        });
+
+        const draftMeta = {
+          orderId: newOrder.id,
+          cropId: String(resolvedCropId),
+          quantity: Number(quantity),
+          stockReservedLocally: Boolean(newOrder.stockReservedLocally)
+        };
+
+        savePendingUpiOrder(newOrder);
+        setPendingDraftOrder(draftMeta);
+        saveCheckoutDraft(id, {
+          quantity,
+          recipientName,
+          recipientPhone,
+          deliveryAddress,
+          deliveryNotes,
+          paymentMethod,
+          pendingDraftOrder: draftMeta
+        });
+
+        navigate(`/upi-payment/${newOrder.id}`, {
+          state: {
+            order: newOrder,
+            checkoutPath: `/checkout/${id}`
+          }
+        });
+        return;
+      }
+
+      // 1. Process simulated payment for non-UPI options
+      await paymentService.processSimulatedPayment({
+        method: paymentMethod,
+        amount: totalAmount
       });
 
+      // 2. Create order in repository (reduces crop available quantity!)
+      const newOrder = await orderService.createOrder(orderPayload);
+
+      clearCheckoutDraft(id);
       setCompletedOrder(newOrder);
       toast.success('Demo order confirmed successfully!');
     } catch (err) {
@@ -269,14 +392,14 @@ export default function CheckoutPage() {
                 <input
                   type="number"
                   min={crop.minOrderQuantity || 1}
-                  max={crop.availableQuantity}
+                  max={effectiveAvailableQuantity}
                   value={quantity}
                   onChange={(e) => setQuantity(e.target.value)}
                   className="w-full p-2.5 bg-farm-bg border border-farm-border rounded-xl text-sm font-black text-primary-900 outline-none focus:ring-2 focus:ring-primary-700"
                   required
                 />
                 <span className="text-[10px] text-farm-muted mt-1 block">
-                  Available stock: {crop.availableQuantity.toLocaleString()} {crop.unit}
+                  Available stock: {effectiveAvailableQuantity.toLocaleString()} {crop.unit}
                 </span>
               </div>
 
@@ -368,8 +491,8 @@ export default function CheckoutPage() {
                   desc: 'Funds held in simulated escrow account until produce arrival & quality check.'
                 },
                 {
-                  id: 'UPI Direct (Simulated)',
-                  title: 'Instant UPI / QR Transfer (Simulated)',
+                  id: UPI_PAYMENT_METHOD_ID,
+                  title: UPI_PAYMENT_METHOD_TITLE,
                   desc: 'Fast simulated settlement via PhonePe, Google Pay, or Paytm.'
                 },
                 {

@@ -24,6 +24,7 @@ import CropDetailsPage from './pages/public/CropDetailsPage';
 import MandiPage from './pages/public/MandiPage';
 import AboutPage from './pages/public/AboutPage';
 import CheckoutPage from './pages/public/CheckoutPage';
+import UpiPaymentPage from './pages/public/UpiPaymentPage';
 import NotificationsPage from './pages/public/NotificationsPage';
 import ProfilePage from './pages/public/ProfilePage';
 import NotFoundPage from './pages/public/NotFoundPage';
@@ -89,6 +90,8 @@ export default function App() {
                   <Route path="/login" element={<LoginPage />} />
                   <Route path="/register" element={<RegisterPage />} />
                   <Route path="/checkout/:id" element={<CheckoutPage />} />
+                  <Route path="/upi-payment" element={<UpiPaymentPage />} />
+                  <Route path="/upi-payment/:orderId" element={<UpiPaymentPage />} />
                   <Route path="/notifications" element={<NotificationsPage />} />
                   <Route path="/profile" element={<ProfilePage />} />
                 </Route>
