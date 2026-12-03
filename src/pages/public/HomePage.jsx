@@ -73,7 +73,7 @@ export default function HomePage() {
       name: 'Pulses & Millets',
       kannada: 'ಬೇಳೆಕಾಳುಗಳು',
       count: '12+ Varieties',
-      image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80',
+      image: 'https://images.pexels.com/photos/34940646/pexels-photo-34940646/free-photo-of-vibrant-orange-lentils-spread-in-abundance.jpeg?auto=compress&cs=tinysrgb&w=400',
     },
     {
       id: 'spices',
@@ -87,7 +87,7 @@ export default function HomePage() {
       name: 'Plantation & Other',
       kannada: 'ಇತರ ಉತ್ಪನ್ನಗಳು',
       count: '10+ Varieties',
-      image: 'https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?auto=format&fit=crop&w=400&q=80',
+      image: 'https://images.unsplash.com/photo-1535525794206-1fe1ad97ab4e?auto=format&fit=crop&w=400&q=80',
     },
   ];
 

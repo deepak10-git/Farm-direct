@@ -4,6 +4,7 @@ import { productService } from '../../services/productService';
 import { orderService } from '../../services/orderService';
 import { paymentService } from '../../services/paymentService';
 import { useAuth } from '../../contexts/AuthContext';
+import { getProductPrimaryImage, handleProductImageError } from '../../utils/productImage';
 import {
   UPI_PAYMENT_METHOD_ID,
   UPI_PAYMENT_METHOD_TITLE,
@@ -193,7 +194,7 @@ export default function CheckoutPage() {
       const orderPayload = {
         cropId: resolvedCropId,
         cropTitle: crop.title,
-        cropImage: crop.images?.[0],
+        cropImage: getProductPrimaryImage(crop),
         farmerId: crop.farmerId,
         farmerName: crop.farmerName,
         farmerPhone: crop.farmerPhone,
@@ -369,7 +370,8 @@ export default function CheckoutPage() {
 
             <div className="flex items-center gap-4">
               <img
-                src={crop.images?.[0]}
+                src={getProductPrimaryImage(crop)}
+                onError={handleProductImageError}
                 alt={crop.title}
                 className="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl object-cover shrink-0 border border-farm-border"
               />

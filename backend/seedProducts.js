@@ -3,8 +3,8 @@
 /**
  * FarmDirect Idempotent Produce Catalogue Seeding Script
  * Populates MongoDB Atlas with representative Indian agricultural produce.
- * Safe to run multiple times: skips any record that already exists.
- * Preserves all existing users, products, and database records.
+ * Safe to run multiple times: syncs corrected image assignments for existing
+ * seeded records while preserving names, prices, categories, quantities, and user products.
  */
 
 const path = require('path');
@@ -19,6 +19,121 @@ const User = require('./models/User');
 const Product = require('./models/Product');
 const { sampleProduceCatalogue } = require('./seedCatalogData');
 
+const LEGACY_SAMPLE_MARKER_FILTER = {
+  $or: [
+    { farmName: 'Kisan Demo Agro Co-op' },
+    { farmerName: /\(Demo Profile\)$/i },
+    { description: /^\[Demonstration Sample Data\]/ }
+  ]
+};
+
+/**
+ * Find an existing seeded sample record for a catalogue entry without matching
+ * custom farmer listings that happen to share the same product title.
+ */
+async function findMatchingSampleProduct(ProductModel, item) {
+  const bySeedCode = await ProductModel.findOne({
+    sampleSeedCode: item.sampleSeedCode,
+    isSampleData: { $ne: false }
+  });
+  if (bySeedCode) {
+    return bySeedCode;
+  }
+
+  return ProductModel.findOne({
+    title: item.title,
+    isSampleData: true,
+    $and: [
+      {
+        $or: [
+          { sampleSeedCode: { $exists: false } },
+          { sampleSeedCode: null },
+          { sampleSeedCode: '' }
+        ]
+      },
+      LEGACY_SAMPLE_MARKER_FILTER
+    ]
+  });
+}
+
+function doImagesDiffer(existingImages, targetImages) {
+  if (existingImages.length !== targetImages.length) {
+    return true;
+  }
+  return existingImages.some((img, idx) => img !== targetImages[idx]);
+}
+
+function buildSampleProductPayload(item, demoFarmer) {
+  return {
+    ...item,
+    isSampleData: true,
+    farmer: demoFarmer ? demoFarmer._id : undefined,
+    farmerId: demoFarmer ? String(demoFarmer._id) : 'demo-farmer-1',
+    farmerName: demoFarmer ? `${demoFarmer.name} (Demo Profile)` : 'Ramesh Gowda (Demo Profile)',
+    farmerPhone: demoFarmer ? demoFarmer.phone : '9876543210',
+    farmName: 'Kisan Demo Agro Co-op',
+    farmerVerified: true,
+    status: 'active'
+  };
+}
+
+/**
+ * Sync sample produce catalogue records against any Mongoose-compatible models.
+ * Updates images (and backfills sampleSeedCode) only on seeded sample records
+ * while preserving user-created farmer listings and custom prices/quantities.
+ */
+async function syncSampleCatalog({ ProductModel = Product, UserModel = User, catalogue = sampleProduceCatalogue } = {}) {
+  let demoFarmer = await UserModel.findOne({ role: 'farmer' });
+
+  if (!demoFarmer) {
+    console.log('No existing farmer user found. Checking for any existing user account...');
+    demoFarmer = await UserModel.findOne();
+  }
+
+  if (demoFarmer) {
+    console.log(`Using existing demo farmer account: ${demoFarmer.name} (Role: ${demoFarmer.role}, ID: ${demoFarmer._id})`);
+  } else {
+    console.log('No users found in database; listings will be created with demo profile attributes.');
+  }
+
+  let insertedCount = 0;
+  let updatedCount = 0;
+  let skippedCount = 0;
+
+  for (const item of catalogue) {
+    const existingProduct = await findMatchingSampleProduct(ProductModel, item);
+
+    if (existingProduct) {
+      const currentImages = Array.isArray(existingProduct.images) ? existingProduct.images : [];
+      const targetImages = Array.isArray(item.images) ? item.images : [];
+
+      if (doImagesDiffer(currentImages, targetImages) || !existingProduct.sampleSeedCode) {
+        // Preserve product names, prices, categories, quantities, and other data;
+        // sync only image assignments (and backfill sampleSeedCode if missing).
+        await ProductModel.updateOne(
+          { _id: existingProduct._id },
+          {
+            $set: {
+              images: targetImages,
+              sampleSeedCode: existingProduct.sampleSeedCode || item.sampleSeedCode
+            }
+          }
+        );
+        updatedCount++;
+      } else {
+        skippedCount++;
+      }
+      continue;
+    }
+
+    await ProductModel.create(buildSampleProductPayload(item, demoFarmer));
+    insertedCount++;
+  }
+
+  const totalProducts = await ProductModel.countDocuments();
+  return { insertedCount, updatedCount, skippedCount, totalProducts };
+}
+
 async function seedDatabase() {
   const mongoUri = process.env.MONGO_URI;
 
@@ -32,61 +147,18 @@ async function seedDatabase() {
     await mongoose.connect(mongoUri);
     console.log('Connected successfully to database.');
 
-    // Look for an existing demo farmer account in the database
-    let demoFarmer = await User.findOne({ role: 'farmer' });
-
-    if (!demoFarmer) {
-      console.log('No existing farmer user found. Checking for any existing user account...');
-      demoFarmer = await User.findOne();
-    }
-
-    if (demoFarmer) {
-      console.log(`Using existing demo farmer account: ${demoFarmer.name} (Role: ${demoFarmer.role}, ID: ${demoFarmer._id})`);
-    } else {
-      console.log('No users found in database; listings will be created with demo profile attributes.');
-    }
-
-    let insertedCount = 0;
-    let skippedCount = 0;
-
-    for (const item of sampleProduceCatalogue) {
-      // Check if product with same seed code or title already exists
-      const existingProduct = await Product.findOne({
-        $or: [
-          { sampleSeedCode: item.sampleSeedCode },
-          { title: item.title }
-        ]
-      });
-
-      if (existingProduct) {
-        skippedCount++;
-        continue;
-      }
-
-      // Build product document linking to existing demo farmer
-      const productPayload = {
-        ...item,
-        isSampleData: true,
-        farmer: demoFarmer ? demoFarmer._id : undefined,
-        farmerId: demoFarmer ? String(demoFarmer._id) : 'demo-farmer-1',
-        farmerName: demoFarmer ? `${demoFarmer.name} (Demo Profile)` : 'Ramesh Gowda (Demo Profile)',
-        farmerPhone: demoFarmer ? demoFarmer.phone : '9876543210',
-        farmName: 'Kisan Demo Agro Co-op',
-        farmerVerified: true,
-        status: 'active'
-      };
-
-      await Product.create(productPayload);
-      insertedCount++;
-    }
-
-    const totalProducts = await Product.countDocuments();
+    const { insertedCount, updatedCount, skippedCount, totalProducts } = await syncSampleCatalog({
+      ProductModel: Product,
+      UserModel: User,
+      catalogue: sampleProduceCatalogue
+    });
 
     console.log('==================================================');
     console.log('Farm Direct Produce Seeding Summary:');
     console.log(`- Newly inserted sample products: ${insertedCount}`);
-    console.log(`- Skipped existing products:       ${skippedCount}`);
-    console.log(`- Total products in database:      ${totalProducts}`);
+    console.log(`- Updated sample product images:  ${updatedCount}`);
+    console.log(`- Skipped up-to-date products:    ${skippedCount}`);
+    console.log(`- Total products in database:     ${totalProducts}`);
     console.log('==================================================');
 
     await mongoose.disconnect();
@@ -156,4 +228,15 @@ async function seedDatabase() {
   }
 }
 
-seedDatabase();
+if (require.main === module) {
+  seedDatabase();
+}
+
+module.exports = {
+  LEGACY_SAMPLE_MARKER_FILTER,
+  buildSampleProductPayload,
+  doImagesDiffer,
+  findMatchingSampleProduct,
+  seedDatabase,
+  syncSampleCatalog
+};

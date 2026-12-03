@@ -5,6 +5,7 @@ import { orderService } from '../../services/orderService';
 import { offerService } from '../../services/offerService';
 import { productService } from '../../services/productService';
 import { useFavorites } from '../../contexts/FavoritesContext';
+import { getProductPrimaryImage, handleProductImageError, PRODUCT_PLACEHOLDER_IMAGE } from '../../utils/productImage';
 import {
   ShoppingBag,
   HandCoins,
@@ -136,7 +137,12 @@ export default function BuyerDashboard() {
             {orders.slice(0, 3).map((o) => (
               <div key={o.id} className="p-4 rounded-2xl bg-farm-bg border border-farm-border flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <img src={o.cropImage} alt="" className="w-12 h-12 rounded-xl object-cover" />
+                  <img
+                    src={o.cropImage || PRODUCT_PLACEHOLDER_IMAGE}
+                    onError={handleProductImageError}
+                    alt=""
+                    className="w-12 h-12 rounded-xl object-cover"
+                  />
                   <div>
                     <h4 className="text-xs font-bold text-farm-dark">{o.cropTitle}</h4>
                     <p className="text-[11px] text-farm-muted">Farmer: {o.farmerName} • {o.farmerLocation}</p>
@@ -216,7 +222,12 @@ export default function BuyerDashboard() {
                   className="flex items-center justify-between p-2 rounded-xl hover:bg-farm-bg transition-colors"
                 >
                   <div className="flex items-center gap-2.5">
-                    <img src={c.images?.[0]} alt="" className="w-9 h-9 rounded-lg object-cover" />
+                    <img
+                      src={getProductPrimaryImage(c)}
+                      onError={handleProductImageError}
+                      alt=""
+                      className="w-9 h-9 rounded-lg object-cover"
+                    />
                     <div>
                       <h5 className="text-xs font-bold text-farm-dark truncate max-w-[140px]">{c.title}</h5>
                       <span className="text-[10px] text-farm-muted">{c.location}</span>

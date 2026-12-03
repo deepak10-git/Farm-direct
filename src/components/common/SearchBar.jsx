@@ -11,10 +11,9 @@ import {
   TrendingUp
 } from 'lucide-react';
 import { productService } from '../../services/productService';
+import { getProductPrimaryImage, handleProductImageError } from '../../utils/productImage';
 
 const POPULAR_SEARCHES = ['Tomato', 'Onion', 'Rice', 'Wheat', 'Mango', 'Turmeric'];
-const FALLBACK_CROP_IMAGE =
-  'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=300&q=80';
 
 export default function SearchBar({
   variant = 'navbar',
@@ -320,7 +319,8 @@ export default function SearchBar({
                       }`}
                     >
                       <img
-                        src={crop.images?.[0] || FALLBACK_CROP_IMAGE}
+                        src={getProductPrimaryImage(crop)}
+                        onError={handleProductImageError}
                         alt={crop.title}
                         className="w-11 h-11 rounded-xl object-cover bg-gray-100 border border-farm-border shrink-0"
                         loading="lazy"

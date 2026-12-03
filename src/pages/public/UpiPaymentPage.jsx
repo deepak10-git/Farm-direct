@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { orderService } from '../../services/orderService';
+import { handleProductImageError } from '../../utils/productImage';
 import {
   UPI_PAYEE_ID,
   UPI_PAYEE_NAME,
@@ -512,6 +513,7 @@ export default function UpiPaymentPage() {
               {order.cropImage ? (
                 <img
                   src={order.cropImage}
+                  onError={handleProductImageError}
                   alt={order.cropTitle}
                   className="w-16 h-16 rounded-2xl object-cover shrink-0 border border-farm-border"
                 />

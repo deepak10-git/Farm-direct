@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { orderService } from '../../services/orderService';
+import { PRODUCT_PLACEHOLDER_IMAGE, handleProductImageError } from '../../utils/productImage';
 import {
   ShoppingBag,
   Clock,
@@ -189,7 +190,8 @@ export default function FarmerOrders() {
                   {/* Produce summary */}
                   <div className="flex items-start gap-3">
                     <img
-                      src={order.cropImage || 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=200&q=80'}
+                      src={order.cropImage || PRODUCT_PLACEHOLDER_IMAGE}
+                      onError={handleProductImageError}
                       alt={order.cropTitle}
                       className="w-16 h-16 rounded-2xl object-cover shrink-0 border border-farm-border"
                     />

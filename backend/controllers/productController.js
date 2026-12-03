@@ -167,7 +167,11 @@ const getProductById = async (req, res) => {
  */
 const createProduct = async (req, res) => {
   try {
-    const productData = { ...req.body };
+    const productData = {
+      ...req.body,
+      // Custom farmer listings created via API must never be treated as replaceable demo seeds.
+      isSampleData: req.body?.isSampleData === true
+    };
 
     if (!productData.title || !productData.cropName || !productData.category) {
       return res.status(400).json({

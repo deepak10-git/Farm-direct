@@ -38,7 +38,7 @@ export const initialOrders = [
     id: "ORD-9418",
     cropId: "crop-5",
     cropTitle: "Mandya Brown Sugar & Jaggery Blocks",
-    cropImage: "https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?auto=format&fit=crop&w=400&q=80",
+    cropImage: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Slabs_of_jaggery.jpg/960px-Slabs_of_jaggery.jpg",
     farmerId: "farmer-1",
     farmerName: "Ramesh Gowda",
     farmerPhone: "9876543210",

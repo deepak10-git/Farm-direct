@@ -5,6 +5,7 @@ import { productService } from '../../services/productService';
 import { orderService } from '../../services/orderService';
 import { offerService } from '../../services/offerService';
 import { mandiService } from '../../services/mandiService';
+import { PRODUCT_PLACEHOLDER_IMAGE, handleProductImageError } from '../../utils/productImage';
 import {
   Package,
   CheckCircle,
@@ -180,7 +181,8 @@ export default function FarmerDashboard() {
                 >
                   <div className="flex items-center gap-3">
                     <img
-                      src={order.cropImage || 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=200&q=80'}
+                      src={order.cropImage || PRODUCT_PLACEHOLDER_IMAGE}
+                      onError={handleProductImageError}
                       alt=""
                       className="w-12 h-12 rounded-xl object-cover"
                     />

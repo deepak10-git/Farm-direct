@@ -52,7 +52,7 @@ export default function AddCropPage() {
     { label: 'Capsicum', url: 'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=800&q=80' },
     { label: 'Potatoes', url: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=800&q=80' },
     { label: 'Grains/Rice', url: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80' },
-    { label: 'Turmeric', url: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80' }
+    { label: 'Turmeric', url: 'https://images.pexels.com/photos/36075348/pexels-photo-36075348/free-photo-of-fresh-turmeric-root-pile-at-local-market.jpeg?auto=compress&cs=tinysrgb&w=800' }
   ];
 
   const handleFileChange = (e) => {

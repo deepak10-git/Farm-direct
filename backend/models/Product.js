@@ -95,7 +95,7 @@ const productSchema = new mongoose.Schema(
     },
     isSampleData: {
       type: Boolean,
-      default: true
+      default: false
     },
     status: {
       type: String,

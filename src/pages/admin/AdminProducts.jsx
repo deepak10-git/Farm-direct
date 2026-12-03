@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { adminService } from '../../services/adminService';
 import { productService } from '../../services/productService';
+import { getProductPrimaryImage, handleProductImageError } from '../../utils/productImage';
 import {
   Package,
   Eye,
@@ -107,7 +108,8 @@ export default function AdminProducts() {
                     <td className="py-4 px-6">
                       <div className="flex items-center gap-3">
                         <img
-                          src={crop.images?.[0]}
+                          src={getProductPrimaryImage(crop)}
+                          onError={handleProductImageError}
                           alt=""
                           className="w-10 h-10 rounded-xl object-cover border border-slate-200"
                         />

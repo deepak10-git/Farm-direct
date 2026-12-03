@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { productService } from '../../services/productService';
+import { getProductPrimaryImage, handleProductImageError } from '../../utils/productImage';
 import {
   Package,
   PlusCircle,
@@ -144,7 +145,8 @@ export default function FarmerListings() {
               {/* Left Info */}
               <div className="flex items-start gap-4">
                 <img
-                  src={crop.images?.[0] || 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=200&q=80'}
+                  src={getProductPrimaryImage(crop)}
+                  onError={handleProductImageError}
                   alt={crop.title}
                   className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover shrink-0 border border-farm-border"
                 />

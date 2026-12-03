@@ -29,6 +29,11 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useFavorites } from '../../contexts/FavoritesContext';
 import FarmLocationMap from '../../components/common/FarmLocationMap';
 import toast from 'react-hot-toast';
+import {
+  getProductImages,
+  getProductPrimaryImage,
+  handleProductImageError
+} from '../../utils/productImage';
 
 export default function CropDetailsPage() {
   const { id } = useParams();
@@ -57,6 +62,7 @@ export default function CropDetailsPage() {
   const [submittingReview, setSubmittingReview] = useState(false);
 
   useEffect(() => {
+    setActiveImageIndex(0);
     async function loadData() {
       setLoading(true);
       try {
@@ -141,7 +147,7 @@ export default function CropDetailsPage() {
       await offerService.submitOffer({
         cropId: crop.id,
         cropTitle: crop.title,
-        cropImage: crop.images?.[0],
+        cropImage: getProductPrimaryImage(crop),
         farmerId: crop.farmerId,
         farmerName: crop.farmerName,
         buyerId: user?.id || 'buyer-1',
@@ -237,7 +243,8 @@ export default function CropDetailsPage() {
         <div className="lg:col-span-5 space-y-4">
           <div className="relative h-80 sm:h-96 w-full rounded-3xl overflow-hidden bg-gray-100 border border-farm-border shadow-farm-md">
             <img
-              src={crop.images?.[activeImageIndex] || crop.images?.[0]}
+              src={getProductImages(crop)[activeImageIndex] || getProductPrimaryImage(crop)}
+              onError={handleProductImageError}
               alt={crop.title}
               className="w-full h-full object-cover"
             />
@@ -254,17 +261,17 @@ export default function CropDetailsPage() {
           </div>
 
           {/* Thumbnails */}
-          {crop.images && crop.images.length > 1 && (
+          {getProductImages(crop).length > 1 && (
             <div className="flex items-center gap-3 overflow-x-auto pb-2">
-              {crop.images.map((img, idx) => (
+              {getProductImages(crop).map((img, idx) => (
                 <button
-                  key={idx}
+                  key={`${crop.id}-img-${idx}`}
                   onClick={() => setActiveImageIndex(idx)}
                   className={`w-20 h-20 rounded-xl overflow-hidden shrink-0 border-2 transition-all ${
                     activeImageIndex === idx ? 'border-primary-800 scale-95 shadow-sm' : 'border-transparent opacity-70 hover:opacity-100'
                   }`}
                 >
-                  <img src={img} alt="" className="w-full h-full object-cover" />
+                  <img src={img} onError={handleProductImageError} alt="" className="w-full h-full object-cover" />
                 </button>
               ))}
             </div>

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Heart, MapPin, CheckCircle, Scale, ArrowUpRight, ShieldCheck, Sparkles } from 'lucide-react';
 import { useFavorites } from '../../contexts/FavoritesContext';
 import { useTranslation } from 'react-i18next';
+import { getProductPrimaryImage, handleProductImageError } from '../../utils/productImage';
 
 export default function CropCard({ crop, viewMode = 'grid' }) {
   const { isFavorite, toggleFavorite } = useFavorites();
@@ -24,7 +25,8 @@ export default function CropCard({ crop, viewMode = 'grid' }) {
         {/* Thumbnail */}
         <div className="relative w-full md:w-56 h-48 md:h-36 shrink-0 rounded-xl overflow-hidden bg-gray-100">
           <img
-            src={crop.images?.[0] || 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80'}
+            src={getProductPrimaryImage(crop)}
+            onError={handleProductImageError}
             alt={crop.title}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             loading="lazy"
@@ -146,7 +148,8 @@ export default function CropCard({ crop, viewMode = 'grid' }) {
       {/* Image Thumbnail */}
       <div className="relative h-48 w-full overflow-hidden bg-gray-100">
         <img
-          src={crop.images?.[0] || 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80'}
+          src={getProductPrimaryImage(crop)}
+          onError={handleProductImageError}
           alt={crop.title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           loading="lazy"

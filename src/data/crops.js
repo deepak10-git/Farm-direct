@@ -36,7 +36,7 @@ export const initialCrops = [
     "status": "active",
     "images": [
       "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?auto=format&fit=crop&w=800&q=80"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Abgeerntete_Reispflanzen_mit_Reis-Rispen.jpg/960px-Abgeerntete_Reispflanzen_mit_Reis-Rispen.jpg"
     ],
     "description": "[Demonstration Sample Data] Premium aged Sona Masoori rice grain directly from Kaveri canal-irrigated farmland. Low moisture content (<12%), polished, aromatic, and suitable for bulk institutional supply.",
     "createdAt": "2026-11-25T03:09:56.800Z"
@@ -74,7 +74,7 @@ export const initialCrops = [
     "status": "active",
     "images": [
       "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1429081104093-c268ecee4b9a?auto=format&fit=crop&w=800&q=80"
     ],
     "description": "[Demonstration Sample Data] Lustrous golden Sharbati wheat grains cultivated in black cotton soils. High protein content, uniform kernel size, ideal for chakki atta milling and bakery flours.",
     "createdAt": "2026-11-24T23:09:56.801Z"
@@ -148,7 +148,7 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=800&q=80"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Ragi_%28Eleusine_coracana%29_BNC.jpg/960px-Ragi_%28Eleusine_coracana%29_BNC.jpg"
     ],
     "description": "[Demonstration Sample Data] Traditionally cultivated red finger millet (ragi) harvested from rainfed plateau red loam soil. Nutrient-dense, organic certified, cleaned, ready for flour milling.",
     "createdAt": "2026-11-24T15:09:56.801Z"
@@ -185,7 +185,7 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80"
+      "https://images.pexels.com/photos/10738421/pexels-photo-10738421.jpeg?auto=compress&cs=tinysrgb&w=800"
     ],
     "description": "[Demonstration Sample Data] Dry-climate pearl millet (bajra) with high iron and dietary fibre content. Carefully graded grains free of weed seeds and chaff.",
     "createdAt": "2026-11-24T11:09:56.801Z"
@@ -222,7 +222,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1622383563227-04401ab4e5ea?auto=format&fit=crop&w=800&q=80"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Jowar_Sorghum.jpg/960px-Jowar_Sorghum.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Sorghum_bicolor_Moderne_MHNT.BOT.2015.34.152.jpg/960px-Sorghum_bicolor_Moderne_MHNT.BOT.2015.34.152.jpg"
     ],
     "description": "[Demonstration Sample Data] Renowned Maldandi white sorghum harvested from the Deccan plateau. Sweet grain taste, pearly white colour, excellent for bhakri and roti preparations.",
     "createdAt": "2026-11-24T07:09:56.801Z"
@@ -259,7 +260,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1751016286628-117582a62873?auto=format&fit=crop&w=800&q=80",
+      "https://images.pexels.com/photos/28800913/pexels-photo-28800913/free-photo-of-golden-barley-field-swaying-in-summer-breeze.jpeg?auto=compress&cs=tinysrgb&w=800"
     ],
     "description": "[Demonstration Sample Data] High-extract brewing and malt quality two-row barley grain. Thin husk, plumpy kernels, and uniform germinative energy.",
     "createdAt": "2026-11-24T03:09:56.801Z"
@@ -296,7 +298,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?auto=format&fit=crop&w=800&q=80"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Texture_des_graine_du_pois_d%27Angole_au_B%C3%A9nin1.jpg/960px-Texture_des_graine_du_pois_d%27Angole_au_B%C3%A9nin1.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Cajanus_cajan_Steve_Hurst_1.jpg/960px-Cajanus_cajan_Steve_Hurst_1.jpg"
     ],
     "description": "[Demonstration Sample Data] Bold unpolished red pigeon pea whole grain directly from farmer harvest. Ideal for pulse millers and dal wholesalers.",
     "createdAt": "2026-11-23T23:09:56.801Z"
@@ -333,7 +336,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/A_depiction_of_Chickpea.JPG/960px-A_depiction_of_Chickpea.JPG",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Chickpea_in_black_colour.jpg/960px-Chickpea_in_black_colour.jpg"
     ],
     "description": "[Demonstration Sample Data] High-fibre dry brown chickpea grain threshed and graded. Excellent sprouting vigour and deep nutty flavour for besan milling.",
     "createdAt": "2026-11-23T19:09:56.801Z"
@@ -370,7 +374,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&w=800&q=80"
+      "https://images.pexels.com/photos/36063252/pexels-photo-36063252.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "https://images.pexels.com/photos/4518599/pexels-photo-4518599.jpeg?auto=compress&cs=tinysrgb&w=800"
     ],
     "description": "[Demonstration Sample Data] High oil-content (19%+) yellow soybean seeds harvested in Marathwada-Khandesh belt. Cleaned for oil mills and soy protein processors.",
     "createdAt": "2026-11-23T15:09:56.801Z"
@@ -407,7 +412,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1567894340315-735d7c361db0?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1724058663142-e6e1a5e89f2d?auto=format&fit=crop&w=800&q=80",
+      "https://images.pexels.com/photos/35614009/pexels-photo-35614009/free-photo-of-close-up-of-unshelled-peanuts-in-abundance.jpeg?auto=compress&cs=tinysrgb&w=800"
     ],
     "description": "[Demonstration Sample Data] Sun-cured groundnut in shell with 2-seeded uniform pods. High shelling percentage (>72%), clean shells, no aflatoxin traces.",
     "createdAt": "2026-11-23T11:09:56.801Z"
@@ -444,7 +450,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1606041008023-472dfb5e530f?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1605289782758-39ff5accb423?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1633527992904-53f86f81a23a?auto=format&fit=crop&w=800&q=80"
     ],
     "description": "[Demonstration Sample Data] Hand-picked first-flush raw seed cotton with 28mm staple length. Clean white bolls with low trash content for ginning and spinning mills.",
     "createdAt": "2026-11-23T07:09:56.801Z"
@@ -481,7 +488,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?auto=format&fit=crop&w=800&q=80"
+      "https://images.pexels.com/photos/39099533/pexels-photo-39099533.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "https://images.pexels.com/photos/11942833/pexels-photo-11942833.jpeg?auto=compress&cs=tinysrgb&w=800"
     ],
     "description": "[Demonstration Sample Data] Freshly harvested solid thick canes with high brix (20+) sugar recovery. Ready for immediate sugar factory delivery or jaggery crushers.",
     "createdAt": "2026-11-23T03:09:56.801Z"
@@ -556,7 +564,7 @@ export const initialCrops = [
     "status": "active",
     "images": [
       "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1546470427-0d4db154ceb7?auto=format&fit=crop&w=800&q=80"
+      "https://images.pexels.com/photos/29479888/pexels-photo-29479888/free-photo-of-fresh-red-tomatoes-bounty-in-coimbatore-market.jpeg?auto=compress&cs=tinysrgb&w=800"
     ],
     "description": "[Demonstration Sample Data] Vine-ripened red hybrid tomatoes grown with vermicompost and drip irrigation. Firm texture and uniform size, suitable for supermarket retail or long-distance transport.",
     "createdAt": "2026-11-22T19:09:56.801Z"
@@ -631,7 +639,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1605807963380-4963fa1ec3e1?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1528826007177-f38517ce9a8a?auto=format&fit=crop&w=800&q=80",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Brinjals_for_sale_at_a_market_in_West_Bengal.jpg/960px-Brinjals_for_sale_at_a_market_in_West_Bengal.jpg"
     ],
     "description": "[Demonstration Sample Data] Glossy deep-purple round eggplants with soft edible seeds and green calyx. Freshly picked in morning hours for local mandi and retail.",
     "createdAt": "2026-11-22T11:09:56.801Z"
@@ -742,7 +751,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1598170845058-32b9d6a5c317?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1781863006581-8e3eeacba61d?auto=format&fit=crop&w=800&q=80",
+      "https://images.pexels.com/photos/1306559/pexels-photo-1306559.jpeg?auto=compress&cs=tinysrgb&w=800"
     ],
     "description": "[Demonstration Sample Data] Washed, graded tapering red carrots with small cores and juicy sweet crunch. Ideal for salad packaging and retail.",
     "createdAt": "2026-11-21T23:09:56.801Z"
@@ -779,7 +789,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1593105544559-ecb03bf76f82?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1742917119597-b3513aaa3fcd?auto=format&fit=crop&w=800&q=80",
+      "https://images.pexels.com/photos/35625125/pexels-photo-35625125/free-photo-of-fresh-harvest-of-organic-daikon-radishes.jpeg?auto=compress&cs=tinysrgb&w=800"
     ],
     "description": "[Demonstration Sample Data] Crisp mildly pungent white radish roots harvested tender before turning pithy. Farm-washed and tied in bundles.",
     "createdAt": "2026-11-21T19:09:56.801Z"
@@ -816,7 +827,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1627735489849-43a91c109726?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1425543103986-22abb7d7e8d2?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1610210143623-417eda0cca0e?auto=format&fit=crop&w=800&q=80"
     ],
     "description": "[Demonstration Sample Data] Slim 8cm-10cm uniform pods with snappy tender tips and high fiber content. Free from yellow mosaic blemishes.",
     "createdAt": "2026-11-21T15:09:56.801Z"
@@ -853,7 +865,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1588252303782-cb80119abd6d?auto=format&fit=crop&w=800&q=80"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Green_chili_peppers.jpg/960px-Green_chili_peppers.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Green-chilli-in-Kannur.JPG/960px-Green-chilli-in-Kannur.JPG"
     ],
     "description": "[Demonstration Sample Data] Bright dark-green slender hot chillies with strong calyx attachment. Long shelf life, suitable for cold-chain transit.",
     "createdAt": "2026-11-21T11:09:56.801Z"
@@ -890,7 +903,7 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1551893478-d726eaf0442c?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1448293065296-c7e2e5b76ae9?auto=format&fit=crop&w=800&q=80"
     ],
     "description": "[Demonstration Sample Data] Crisp, stringless cylindrical green bean pods harvested before seed bulking. High moisture crunch for wholesale retailers.",
     "createdAt": "2026-11-21T07:09:56.801Z"
@@ -927,7 +940,7 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1587735243615-c03f25aaff15?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1563729929988-453a8b56ba6b?auto=format&fit=crop&w=800&q=80"
     ],
     "description": "[Demonstration Sample Data] Plump pods filled with 8-10 sweet tender green pea seeds. Harvested in early winter cool temperatures.",
     "createdAt": "2026-11-21T03:09:56.801Z"
@@ -1075,7 +1088,7 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=800&q=80"
+      "https://images.pexels.com/photos/39130946/pexels-photo-39130946/free-photo-of-close-up-of-fresh-green-bottle-gourds.jpeg?auto=compress&cs=tinysrgb&w=800"
     ],
     "description": "[Demonstration Sample Data] Uniform cylindrical shape, pale green skin without sponge marks. Soft spongy pulp and juicy core.",
     "createdAt": "2026-11-20T11:09:56.801Z"
@@ -1112,7 +1125,7 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Moringa_oleifera_drumstick_pods.JPG/960px-Moringa_oleifera_drumstick_pods.JPG"
     ],
     "description": "[Demonstration Sample Data] Long 65cm-75cm tender green pods with abundant pulp and small soft seeds. Popular for sambar and export cargo.",
     "createdAt": "2026-11-20T07:09:56.801Z"
@@ -1187,6 +1200,7 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
+      "https://images.pexels.com/photos/23531562/pexels-photo-23531562/free-photo-of-close-up-of-bananas.jpeg?auto=compress&cs=tinysrgb&w=800",
       "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=800&q=80"
     ],
     "description": "[Demonstration Sample Data] Export-grade 39-44 caliber banana hands with long unblemished fingers. Suitable for ethylene gas ripening chambers.",
@@ -1298,7 +1312,7 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=800&q=80"
+      "https://images.pexels.com/photos/15834159/pexels-photo-15834159/free-photo-of-cluster-of-grapes.jpeg?auto=compress&cs=tinysrgb&w=800"
     ],
     "description": "[Demonstration Sample Data] Crisp elongated green grapes with 18+ brix sweetness and firm berries attached to green healthy rachis.",
     "createdAt": "2026-11-19T11:09:56.801Z"
@@ -1372,7 +1386,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1598170845058-32b9d6a5c317?auto=format&fit=crop&w=800&q=80"
+      "https://images.pexels.com/photos/15144972/pexels-photo-15144972/free-photo-of-melons-in-a-store.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "https://images.pexels.com/photos/2920403/pexels-photo-2920403.jpeg?auto=compress&cs=tinysrgb&w=800"
     ],
     "description": "[Demonstration Sample Data] Thickly netted skin with rich salmon-orange flesh. Strong sweet aroma and high brix for premium fruit stalls.",
     "createdAt": "2026-11-19T03:09:56.801Z"
@@ -1446,7 +1461,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1536511135898-75775f0a28f7?auto=format&fit=crop&w=800&q=80"
+      "https://images.pexels.com/photos/38542293/pexels-photo-38542293/free-photo-of-fresh-green-guavas-displayed-in-market.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Starr-110827-8619-Psidium_guajava-fruit_with_white_flesh-Waihee_Ridge_Trail-Maui_%2824808533280%29.jpg/960px-Starr-110827-8619-Psidium_guajava-fruit_with_white_flesh-Waihee_Ridge_Trail-Maui_%2824808533280%29.jpg"
     ],
     "description": "[Demonstration Sample Data] Smooth yellowish-white skinned guavas with soft white flesh, pleasant fragrance, and few soft seeds.",
     "createdAt": "2026-11-18T19:09:56.801Z"
@@ -1483,7 +1499,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1541344999736-83eca272f6fc?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1615485925600-97237c4fc1ec?auto=format&fit=crop&w=800&q=80"
     ],
     "description": "[Demonstration Sample Data] Deep red exterior with dark-red arils and very soft seeds. Renowned Solapur GI characteristics, export carton packed.",
     "createdAt": "2026-11-18T15:09:56.801Z"
@@ -1557,7 +1574,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?auto=format&fit=crop&w=800&q=80"
+      "https://images.pexels.com/photos/19229291/pexels-photo-19229291/free-photo-of-close-up-of-spiky-jackfruits.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "https://images.pexels.com/photos/6871015/pexels-photo-6871015.jpeg?auto=compress&cs=tinysrgb&w=800"
     ],
     "description": "[Demonstration Sample Data] Firm, crisp golden-yellow carpels with rich honey aroma. Whole fruit or clean deskinned aril supply.",
     "createdAt": "2026-11-18T07:09:56.801Z"
@@ -1594,7 +1612,7 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1544376798-89aa6b82c6cd?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1535525794206-1fe1ad97ab4e?auto=format&fit=crop&w=800&q=80"
     ],
     "description": "[Demonstration Sample Data] Large green nuts containing 450ml-550ml sweet electrolyte-rich water with soft malai cream.",
     "createdAt": "2026-11-18T03:09:56.801Z"
@@ -1668,7 +1686,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Chikoo_%28Hindi-_%E0%A4%9A%E0%A4%BF%E0%A4%95%E0%A5%82%29_%281304779695%29.jpg/960px-Chikoo_%28Hindi-_%E0%A4%9A%E0%A4%BF%E0%A4%95%E0%A5%82%29_%281304779695%29.jpg",
+      "https://images.pexels.com/photos/28625600/pexels-photo-28625600/free-photo-of-person-harvesting-fresh-sapodilla-fruit-outdoors.jpeg?auto=compress&cs=tinysrgb&w=800"
     ],
     "description": "[Demonstration Sample Data] Round, sandy-brown thin-skinned fruit with granular caramel-sweet brown pulp. Naturally ripened.",
     "createdAt": "2026-11-17T19:09:56.801Z"
@@ -1705,7 +1724,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80"
+      "https://images.pexels.com/photos/36075348/pexels-photo-36075348/free-photo-of-fresh-turmeric-root-pile-at-local-market.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "https://images.unsplash.com/photo-1768729341334-666d6fe1385a?auto=format&fit=crop&w=800&q=80"
     ],
     "description": "[Demonstration Sample Data] Freshly harvested firm turmeric fingers with deep orange internal color and 4.8% curcumin content.",
     "createdAt": "2026-11-17T15:09:56.801Z"
@@ -1742,7 +1762,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80"
+      "https://images.pexels.com/photos/7543128/pexels-photo-7543128/free-photo-of-fresh-organic-ginger-roots-at-market.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "https://images.unsplash.com/photo-1630623093145-f606591c2546?auto=format&fit=crop&w=800&q=80"
     ],
     "description": "[Demonstration Sample Data] Plump, low-fiber washed ginger rhizomes with spicy zesty punch for retail, processing, and culinary extraction.",
     "createdAt": "2026-11-17T11:09:56.801Z"
@@ -1779,7 +1800,8 @@ export const initialCrops = [
     "isSampleData": true,
     "status": "active",
     "images": [
-      "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=800&q=80"
+      "https://images.pexels.com/photos/6576763/pexels-photo-6576763.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "https://images.unsplash.com/photo-1587049332298-1c42e83937a7?auto=format&fit=crop&w=800&q=80"
     ],
     "description": "[Demonstration Sample Data] Well-dried solid white garlic bulbs with 10-14 tight aromatic cloves per bulb. Low moisture, no hollow stems.",
     "createdAt": "2026-11-17T07:09:56.801Z"

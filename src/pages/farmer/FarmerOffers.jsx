@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { offerService } from '../../services/offerService';
+import { PRODUCT_PLACEHOLDER_IMAGE, handleProductImageError } from '../../utils/productImage';
 import {
   HandCoins,
   Check,
@@ -153,7 +154,8 @@ export default function FarmerOffers() {
                 {/* Produce & Buyer (7 cols) */}
                 <div className="md:col-span-7 flex items-start gap-4">
                   <img
-                    src={offer.cropImage || 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=200&q=80'}
+                    src={offer.cropImage || PRODUCT_PLACEHOLDER_IMAGE}
+                    onError={handleProductImageError}
                     alt={offer.cropTitle}
                     className="w-16 h-16 rounded-2xl object-cover shrink-0 border border-farm-border"
                   />

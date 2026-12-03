@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { orderService } from '../../services/orderService';
+import { PRODUCT_PLACEHOLDER_IMAGE, handleProductImageError } from '../../utils/productImage';
 import {
   ShoppingBag,
   Truck,
@@ -158,7 +159,8 @@ export default function BuyerOrders() {
                   {/* Produce (5 cols) */}
                   <div className="md:col-span-5 flex items-start gap-3.5">
                     <img
-                      src={order.cropImage}
+                      src={order.cropImage || PRODUCT_PLACEHOLDER_IMAGE}
+                      onError={handleProductImageError}
                       alt={order.cropTitle}
                       className="w-16 h-16 rounded-2xl object-cover shrink-0 border border-farm-border"
                     />
